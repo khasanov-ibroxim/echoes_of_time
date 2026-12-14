@@ -115,7 +115,8 @@ namespace EchoesOfTime.EditorTools
 
             if (FindInScene<EventSystem>(scene) == null)
             {
-                var eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+                var eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+                eventSystem.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
                 Undo.RegisterCreatedObjectUndo(eventSystem, "Create EventSystem");
             }
         }
