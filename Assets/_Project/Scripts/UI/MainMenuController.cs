@@ -140,7 +140,7 @@ namespace EchoesOfTime.UI
             rect.sizeDelta = dimensions;
             Text text = go.GetComponent<Text>();
             text.text = value;
-            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.fontSize = size;
             text.fontStyle = style;
             text.color = color;
