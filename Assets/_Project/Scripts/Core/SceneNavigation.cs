@@ -15,5 +15,10 @@ namespace EchoesOfTime.Core
 
             SceneManager.LoadScene(sceneName);
         }
+
+        public void BackToMenu()
+        {
+            Load("Boot");
+        }
     }
 }
