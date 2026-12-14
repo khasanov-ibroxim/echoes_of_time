@@ -116,20 +116,20 @@ namespace EchoesOfTime.UI
             rootRect.offsetMax = Vector2.zero;
             introRoot.GetComponent<Image>().color = new Color(0.015f, 0.025f, 0.045f, 0.98f);
 
-            CreateText(introRoot.transform, "STORY", 42, new Vector2(0.5f, 0.78f), new Vector2(1200, 90), new Color(0.86f, 0.70f, 0.44f), FontStyles.Bold);
-            introBody = CreateText(introRoot.transform, string.Empty, 30, new Vector2(0.5f, 0.50f), new Vector2(1250, 300), Color.white, FontStyles.Normal);
+            CreateText(introRoot.transform, "STORY", 42, new Vector2(0.5f, 0.78f), new Vector2(1200, 90), new Color(0.86f, 0.70f, 0.44f), FontStyle.Bold);
+            introBody = CreateText(introRoot.transform, string.Empty, 30, new Vector2(0.5f, 0.50f), new Vector2(1250, 300), Color.white, FontStyle.Normal);
             introBody.alignment = TextAnchor.MiddleCenter;
 
             introNextButton = CreateButton(introRoot.transform, new Vector2(0.5f, 0.19f), new Vector2(360, 76));
             introNextButton.onClick.AddListener(NextIntroPage);
-            introNextLabel = CreateText(introNextButton.transform, "NEXT", 24, new Vector2(0.5f, 0.5f), new Vector2(340, 70), new Color(0.08f, 0.06f, 0.03f), FontStyles.Bold);
+            introNextLabel = CreateText(introNextButton.transform, "NEXT", 24, new Vector2(0.5f, 0.5f), new Vector2(340, 70), new Color(0.08f, 0.06f, 0.03f), FontStyle.Bold);
             introNextLabel.alignment = TextAnchor.MiddleCenter;
 
             introPage = 0;
             RefreshIntroPage();
         }
 
-        private Text CreateText(Transform parent, string value, int size, Vector2 anchor, Vector2 dimensions, Color color, FontStyles style)
+        private Text CreateText(Transform parent, string value, int size, Vector2 anchor, Vector2 dimensions, Color color, FontStyle style)
         {
             GameObject go = new GameObject("StoryText", typeof(RectTransform), typeof(Text));
             go.transform.SetParent(parent, false);
