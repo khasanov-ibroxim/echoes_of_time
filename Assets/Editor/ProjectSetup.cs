@@ -3,6 +3,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEditor.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -144,9 +146,11 @@ namespace EchoesOfTime.EditorTools
             CreateOrUpdateText(background, "ComingSoon", "The first hidden-object scene is under construction.", new Vector2(0, -65), new Vector2(1200, 80), 28, Cream, FontStyles.Normal);
             var back = CreateButton(background, "BackToMenuButton", "BACK TO MENU", new Vector2(0, -190), new Vector2(420, 78));
             StyleButton(back, Gold, Ink);
-            back.onClick.AddListener(() => SceneManager.LoadScene("Boot"));
+            var navigation = background.gameObject.AddComponent<EchoesOfTime.Core.SceneNavigation>();
+            UnityEventTools.AddPersistentListener(back.onClick, navigation.BackToMenu);
 
-            var eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            var eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            eventSystem.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
         }
 
         private static T FindInScene<T>(Scene scene) where T : Component
